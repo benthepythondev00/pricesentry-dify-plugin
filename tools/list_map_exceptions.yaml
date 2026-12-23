@@ -1,0 +1,27 @@
+identity:
+  name: list_map_exceptions
+  author: listingrail
+  label:
+    en_US: List MAP Price-Floor Exceptions
+  description:
+    en_US: Return confirmed in-stock MAP price-floor exceptions flagged for human review. Read-only, never auto-reprices. Needs a PriceSentry API key.
+description:
+  human:
+    en_US: "Return confirmed in-stock MAP price-floor exceptions from your PriceSentry workspace, flagged for human review. Each row includes the tracked item label and SKU, map_floor, advertised_price, currency, map_diff and observed_at. PriceSentry is read-only and never auto-reprices. Needs a PriceSentry API key."
+  llm: "List confirmed in-stock MAP (minimum advertised price) floor exceptions from the connected PriceSentry workspace. Use this when a user asks which competitor prices are below a MAP floor or wants below-MAP alerts for human review. Rows include item_id, item_label, item_sku, source_url, observed_at, currency, advertised_price, map_floor, map_diff and is_map_violation. limit sets the maximum rows (1 to 200). Read-only; PriceSentry never changes merchant prices. Needs a PriceSentry API key."
+parameters:
+  - name: limit
+    type: number
+    required: false
+    default: 50
+    min: 1
+    max: 200
+    label:
+      en_US: Exception limit
+    human_description:
+      en_US: Maximum number of MAP exception rows to return, from 1 to 200.
+    llm_description: "Maximum number of confirmed MAP exception rows to return, between 1 and 200. Default is 50."
+    form: llm
+extra:
+  python:
+    source: tools/list_map_exceptions.py

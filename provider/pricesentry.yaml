@@ -1,0 +1,33 @@
+identity:
+  author: listingrail
+  name: pricesentry
+  label:
+    en_US: PriceSentry
+  description:
+    en_US: "Read-only competitor price, stock-out and MAP price-floor monitoring. Check up to 5 product URLs without a key, list plans, and with an optional API key read tracked SKUs, price history, MAP exceptions and monitoring health."
+  icon: icon.svg
+  tags:
+    - business
+    - search
+    - productivity
+tools:
+  - tools/check_competitor_urls.yaml
+  - tools/list_plans.yaml
+  - tools/list_tracked_items.yaml
+  - tools/get_price_history.yaml
+  - tools/list_map_exceptions.yaml
+  - tools/get_monitoring_health.yaml
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: PriceSentry API key (optional)
+    placeholder:
+      en_US: Paste your PriceSentry API key, or leave blank for the keyless tools
+    help:
+      en_US: "Leave blank to use check_competitor_urls and list_plans. A key unlocks list_tracked_items, get_price_history, list_map_exceptions and get_monitoring_health. Create a 14-day no-card trial at https://pricesentry.listingrail.com/signup, then copy your key from https://pricesentry.listingrail.com/app#api-key."
+    url: https://pricesentry.listingrail.com/mcp
+extra:
+  python:
+    source: provider/pricesentry.py

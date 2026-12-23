@@ -1,0 +1,15 @@
+identity:
+  name: get_monitoring_health
+  author: listingrail
+  label:
+    en_US: Get Monitoring Health Summary
+  description:
+    en_US: Return healthy, failing, paused and review-flagged counts, failing URLs grouped by domain, and recent monitoring runs. Needs a PriceSentry API key.
+description:
+  human:
+    en_US: "Return a PriceSentry monitoring health summary: total tracked items, healthy, failing, paused-on-mismatch and review-flagged counts, failing URLs grouped by domain with last good observations kept separate, and recent monitoring runs. Needs a PriceSentry API key."
+  llm: "Return the monitoring health summary for the connected PriceSentry workspace. Use this to check data freshness and which competitor domains are failing before trusting price or stock observations. Includes total_items, healthy_count, failing_count, paused_mismatch_count, review_flagged_count, failing_by_domain (each with domain, failing_count and items with last_good kept separate) and recent_runs. Takes no input and needs a PriceSentry API key."
+parameters: []
+extra:
+  python:
+    source: tools/get_monitoring_health.py

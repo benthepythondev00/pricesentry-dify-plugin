@@ -1,0 +1,15 @@
+identity:
+  name: list_plans
+  author: listingrail
+  label:
+    en_US: List PriceSentry Plans and Prices
+  description:
+    en_US: Return PriceSentry plans, SKU limits, monthly and annual prices, trial length, free checker limit and API surcharge.
+description:
+  human:
+    en_US: "Return the canonical PriceSentry plans and pricing: Starter, Growth and Scale SKU limits, monthly and annual prices, 14-day trial, free 5-URL checker limit and $0 API surcharge. Takes no input and needs no API key."
+  llm: "Return the current PriceSentry plans and pricing: plan names, SKU limits, monthly and annual USD prices, checks per day, history days, trial length, free checker limit and API surcharge. Use this when a user asks how much PriceSentry costs or which plan fits a catalog size. Takes no input and needs no API key."
+parameters: []
+extra:
+  python:
+    source: tools/list_plans.py

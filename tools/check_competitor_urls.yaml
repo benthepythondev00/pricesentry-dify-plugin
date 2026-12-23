@@ -1,0 +1,24 @@
+identity:
+  name: check_competitor_urls
+  author: listingrail
+  label:
+    en_US: Check Competitor Product URLs
+  description:
+    en_US: Check up to 5 public competitor product URLs now and return advertised price, currency, stock state, matched variant, timestamp and checkout discount flag. No API key needed.
+description:
+  human:
+    en_US: "Check 1 to 5 public competitor product URLs right now (Shopify JSON first, HTML fallback). Returns advertised price, currency, stock state (in_stock, sold_out or unknown), matched variant, fetch status, timestamp and whether checkout-only discounts were excluded. Free, no API key needed."
+  llm: "Check 1 to 5 public competitor product page URLs and return advertised price, currency, stock state (in_stock, sold_out or unknown), matched variant, fetch status, timestamp and checkout_discount_excluded for each URL. Use this when a user pastes product URLs to price-check or wants to know if a competitor product is in stock. Free with no API key. Provide http or https product page URLs separated by new lines or commas; maximum 5 per call."
+parameters:
+  - name: urls
+    type: string
+    required: true
+    label:
+      en_US: Product URLs
+    human_description:
+      en_US: One to five public http or https product page URLs, separated by new lines or commas.
+    llm_description: "One to five public http or https competitor product page URLs separated by new lines or commas, for example https://www.example.com/products/widget. Maximum 5 URLs per call."
+    form: llm
+extra:
+  python:
+    source: tools/check_competitor_urls.py

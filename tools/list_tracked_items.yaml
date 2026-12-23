@@ -1,0 +1,38 @@
+identity:
+  name: list_tracked_items
+  author: listingrail
+  label:
+    en_US: List Tracked Competitor SKUs
+  description:
+    en_US: List tracked competitor SKUs with last good price, stock state, status and health fields. Optional status filter. Needs a PriceSentry API key.
+description:
+  human:
+    en_US: "List tracked competitor SKUs in your PriceSentry workspace with last good price, last good stock state, status, last fetch status, review flag and error fields. Optionally filter by status: all, active, paused_mismatch or paused_broken. Needs a PriceSentry API key."
+  llm: "List tracked competitor SKUs in the connected PriceSentry workspace. Each row includes id, sku, label, source_url, domain, status, last_good_price, last_good_currency, last_good_stock_state, last_fetch_status, last_review_flag, last_error, consecutive_failures and last_checked_at. Optionally filter by status: all, active, paused_mismatch or paused_broken. Use the returned item id with get_price_history. Needs a PriceSentry API key."
+parameters:
+  - name: status
+    type: select
+    required: false
+    default: all
+    options:
+      - value: all
+        label:
+          en_US: All
+      - value: active
+        label:
+          en_US: Active
+      - value: paused_mismatch
+        label:
+          en_US: Paused on variant mismatch
+      - value: paused_broken
+        label:
+          en_US: Paused after fetch failures
+    label:
+      en_US: Status filter
+    human_description:
+      en_US: Filter tracked items by monitoring status. Use all to return every tracked item.
+    llm_description: "Status filter for tracked items: all, active, paused_mismatch or paused_broken. Default is all."
+    form: llm
+extra:
+  python:
+    source: tools/list_tracked_items.py

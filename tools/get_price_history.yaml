@@ -1,0 +1,38 @@
+identity:
+  name: get_price_history
+  author: listingrail
+  label:
+    en_US: Get Competitor Price History
+  description:
+    en_US: Return historical price, stock-state and MAP observations for one tracked item or all recent observations. Needs a PriceSentry API key.
+description:
+  human:
+    en_US: "Return historical price, stock-state and MAP observations for one tracked item or across all tracked items in your PriceSentry workspace. Each row includes item_id, observed_at, currency, advertised_price, stock_state, fetch_status, review_flag, map_floor, map_diff, is_map_violation, is_price_change and is_stock_change. Needs a PriceSentry API key."
+  llm: "Return price and stock observation history from the connected PriceSentry workspace. Optionally pass an item_id from list_tracked_items to filter to one tracked SKU; leave item_id as 0 for all tracked items. limit sets the maximum rows (1 to 200). Each observation includes item_id, source_url, observed_at, currency, advertised_price, stock_state, fetch_status, review_flag, map_floor, map_diff, is_map_violation, is_price_change and is_stock_change. Needs a PriceSentry API key."
+parameters:
+  - name: item_id
+    type: number
+    required: false
+    default: 0
+    min: 0
+    label:
+      en_US: Tracked item ID
+    human_description:
+      en_US: Numeric item ID from list_tracked_items. Use 0 to return history across all tracked items.
+    llm_description: "Numeric tracked item ID returned by list_tracked_items. Use 0 or omit to return observations for all tracked items."
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 50
+    min: 1
+    max: 200
+    label:
+      en_US: Observation limit
+    human_description:
+      en_US: Maximum number of observations to return, from 1 to 200.
+    llm_description: "Maximum number of price and stock observations to return, between 1 and 200. Default is 50."
+    form: llm
+extra:
+  python:
+    source: tools/get_price_history.py
